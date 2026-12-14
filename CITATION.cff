@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Secure Email Gateway Demo: HIPAA-Compliant Adaptive Email Encryption"
+abstract: >-
+  A public demo of a HIPAA-compliant secure email gateway concept:
+  per-recipient adaptive encryption (PGP/S/MIME key, enforced TLS via
+  MTA-STS, or secure portal pickup with MFA), a live domain readiness
+  checker using public DNS, an end-to-end fake-data message flow with
+  AES-256-GCM encryption, and an audit log. Demo only, fake data only,
+  no email sent, not HIPAA certified.
+type: software
+authors:
+  - name: "Vamsi"
+version: "0.1.0"
+date-released: "2026-12-13"
+license: Apache-2.0
+url: "https://muse.ai/s/secure-email-demo-ixs6xdxzxwdq5oxe/KYfCL8adNavdBpTs17VCJwavDRrI3eP0rXBHCknTK5E"
+keywords:
+  - HIPAA
+  - secure email
+  - email encryption
+  - MTA-STS
+  - PGP
+  - S/MIME
+  - audit log
+  - healthcare

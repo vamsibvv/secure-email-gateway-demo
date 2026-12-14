@@ -1,0 +1,33 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+*secret*
+.aws/
+
+# Dependencies / build output
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Local data and logs
+*.log
+*.sqlite
+*.db
+data/
+tmp/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

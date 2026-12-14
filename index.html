@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Email Gateway — Demo</title>
+<meta name="description" content="Demo only: check whether a domain can receive encrypted email, and run a fake end-to-end secure message flow. No email is sent. Do not enter patient information.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="lock" aria-hidden="true">🔒</span> Secure Email Gateway <span class="badge">DEMO</span></div>
+    <nav aria-label="Demo sections">
+      <button class="tab active" data-tab="checker" type="button">Domain checker</button>
+      <button class="tab" data-tab="e2e" type="button">End-to-end demo</button>
+      <button class="tab" data-tab="about" type="button">How it works</button>
+    </nav>
+  </div>
+</header>
+
+<div class="banner" role="alert">
+  <strong>DEMO ONLY — fake data only.</strong>
+  Do not enter patient information or any real PHI. No email is sent.
+  This demo is not HIPAA certified and is not a HIPAA-compliant product.
+</div>
+
+<main class="wrap">
+
+<!-- ===================== Domain checker ===================== -->
+<section id="tab-checker" class="panel active" aria-labelledby="checker-heading">
+  <h1 id="checker-heading">Can we send encrypted email to this domain?</h1>
+  <p class="lede">Enter a clinic, hospital, or recipient domain. The checker runs live public-DNS
+  lookups (MX, SPF, DMARC, MTA-STS, TLS-RPT) and shows, in plain English, how a secure
+  email gateway would deliver a message: direct encrypted, attempt TLS with portal fallback,
+  secure portal pickup, or cannot receive email.</p>
+  <p class="note">A web page cannot perform the SMTP TLS handshake with a mail server, so this
+  verdict rests on published DNS / MTA-STS policy. In a real gateway the handshake is verified
+  at send time, with portal fallback if it fails — never a plaintext send.</p>
+
+  <form id="checker-form" class="card">
+    <label for="domain-input">Domain or email address</label>
+    <div class="row">
+      <input id="domain-input" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="e.g. gmail.com or nurse@example-hospital.org" required>
+      <button class="primary" type="submit">Check domain</button>
+    </div>
+    <div class="row toggles">
+      <label class="check"><input type="checkbox" id="key-on-file"> Recipient key on file (PGP / S/MIME)</label>
+      <label>Sender policy
+        <select id="policy">
+          <option value="standard" selected>Standard</option>
+          <option value="strict">Strict (portal unless enforced TLS)</option>
+        </select>
+      </label>
+    </div>
+    <div class="presets" aria-label="Example domains">
+      <span>Try:</span>
+      <button type="button" class="preset" data-domain="gmail.com">gmail.com</button>
+      <button type="button" class="preset" data-domain="outlook.com">outlook.com</button>
+      <button type="button" class="preset" data-domain="yahoo.com">yahoo.com</button>
+      <button type="button" class="preset" data-domain="example.com">example.com</button>
+    </div>
+  </form>
+
+  <div id="checker-result" aria-live="polite"></div>
+</section>
+
+<!-- ===================== End-to-end demo ===================== -->
+<section id="tab-e2e" class="panel" aria-labelledby="e2e-heading">
+  <h1 id="e2e-heading">End-to-end demo — fake message, real encryption</h1>
+  <p class="lede">You play every role in five steps: clinic composes, gateway encrypts and decides
+  the route, recipient is notified (simulated), recipient logs into the portal with password +
+  phone code, reads and replies securely, and the clinic sees the audit log.</p>
+  <p class="note"><strong>Real:</strong> AES-256-GCM encryption in your browser, routing decision,
+  MFA code verification, encrypted reply, audit trail.
+  <strong>Simulated and labelled:</strong> inbox, notification email, and SMS code. No email is sent.</p>
+
+  <div class="steps" aria-hidden="true">
+    <span>1 Compose</span><span>2 Encrypt &amp; decide</span><span>3 Notify</span>
+    <span>4 Portal login</span><span>5 Read, reply &amp; audit</span>
+  </div>
+
+  <form id="compose-form" class="card">
+    <h2>1 · Clinic composes a fake secure message</h2>
+    <label for="scenario">Preset scenario</label>
+    <select id="scenario">
+      <option value="portal" selected>Patient on Gmail — portal pickup</option>
+      <option value="direct">Partner hospital — direct TLS</option>
+      <option value="pgp">Recipient key on file — PGP / S/MIME direct</option>
+      <option value="fallback">TLS failure — portal fallback</option>
+      <option value="undeliverable">Undeliverable domain — blocked, never plaintext</option>
+    </select>
+    <label for="recipient">Recipient (fake)</label>
+    <input id="recipient" type="email" value="patient.fake@gmail.com" required>
+    <label for="subject">Subject (fake, no PHI)</label>
+    <input id="subject" type="text" value="Your test result is ready (demo)" required>
+    <label for="body">Message (fake data only — do not enter patient information)</label>
+    <textarea id="body" rows="4" required>Hello, this is a fake demo message. Your demo test result is ready to view in the secure portal. — Demo Clinic</textarea>
+    <button class="primary" type="submit">Encrypt &amp; send (demo)</button>
+  </form>
+
+  <div id="e2e-flow" aria-live="polite"></div>
+</section>
+
+<!-- ===================== About ===================== -->
+<section id="tab-about" class="panel" aria-labelledby="about-heading">
+  <h1 id="about-heading">How it works</h1>
+  <div class="card">
+    <h2>The problem</h2>
+    <p>Clinics need to email patient information, but normal email is like a postcard.
+    HIPAA requires protecting electronic protected health information (ePHI) in transit and at
+    rest, authenticating who accesses it, and recording and regularly reviewing system activity.</p>
+    <h2>The gateway idea</h2>
+    <ol>
+      <li><strong>Front door</strong> — receive mail from the clinic, deliver mail out.</li>
+      <li><strong>Decision brain</strong> — per recipient: key on file? Send message-locked direct.
+      Else, does their mail server accept a locked tunnel (TLS, ideally MTA-STS enforced)?
+      Send direct through the tunnel. Else, hold the encrypted message for portal pickup.
+      Never send PHI in clear.</li>
+      <li><strong>Locked pickup room</strong> — a small portal where patients log in with
+      password + phone code (MFA), read, download, and reply securely.</li>
+      <li><strong>Keys</strong> — envelope encryption with keys held in a KMS/HSM in production.</li>
+      <li><strong>CCTV logbook</strong> — append-only audit log of every send, hold, login,
+      view, download, and reply — plus alerts and regular review, not just logging.</li>
+    </ol>
+    <p>Plus the paperwork: a clinic can only use a vendor for ePHI under a signed Business
+    Associate Agreement (BAA). This demo has no BAA, uses fake data only, and sends no email.</p>
+    <p>Full detail: see <code>docs/design.md</code> in the repository.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <p>Demo only · Fake data only · Do not enter patient information · No email is sent ·
+  Not HIPAA certified · By Vamsi</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
