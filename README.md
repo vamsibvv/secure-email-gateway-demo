@@ -8,7 +8,7 @@ per-recipient adaptive encryption services: encrypt and send when the recipient 
 receive securely, hold for secure portal pickup when they cannot, and prove what
 happened with an audit log. Never send PHI in clear.
 
-**Live demo:** https://muse.ai/s/secure-email-demo-ixs6xdxzxwdq5oxe/KYfCL8adNavdBpTs17VCJwavDRrI3eP0rXBHCknTK5E
+**Live demo:** https://vamsibvv.github.io/secure-email-gateway-demo/
 
 By Vamsi.
 
@@ -175,7 +175,7 @@ BibTeX:
   title   = {Secure Email Gateway Demo: HIPAA-Compliant Adaptive Email Encryption},
   year    = {2026},
   version = {0.1.0},
-  url     = {https://muse.ai/s/secure-email-demo-ixs6xdxzxwdq5oxe/KYfCL8adNavdBpTs17VCJwavDRrI3eP0rXBHCknTK5E},
+  url     = {https://vamsibvv.github.io/secure-email-gateway-demo/},
   note    = {Demo only, fake data only, no email sent, not HIPAA certified}
 }
 ```
@@ -184,7 +184,7 @@ Plain text:
 
 > Vamsi (2026). *Secure Email Gateway Demo: HIPAA-Compliant Adaptive Email
 > Encryption* (Version 0.1.0) [Software].
-> https://muse.ai/s/secure-email-demo-ixs6xdxzxwdq5oxe/KYfCL8adNavdBpTs17VCJwavDRrI3eP0rXBHCknTK5E
+> https://vamsibvv.github.io/secure-email-gateway-demo/
 
 Once the GitHub repository is public, cite the repository URL as the
 canonical source, and the live demo URL above as the demo. For a formal,
